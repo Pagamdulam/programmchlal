@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хичээл заах цахим хөтөч · Программчлалын үндэс</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16325c">
+<style>
+:root{--bg:#eef1f7;--card:#fff;--ink:#16233a;--mut:#5d6b82;--navy:#16325c;--navy2:#24508f;--acc:#f2a541;--line:#d5dcea;--soft:#e6ecf7;--ok:#2e8b57;--fs:17px}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--navy2)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* нэвтрэх */
+#lock{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#0b2340,#1d4378)}
+#lock .box{background:#fff;border-radius:18px;padding:26px 24px;max-width:400px;width:100%}
+#lock h1{margin:0 0 4px;font-size:22px;color:var(--navy)}
+#lock p{margin:0 0 14px;color:var(--mut)}
+#lock input[type=password],#lock input[type=text]{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1px solid var(--line);border-radius:10px}
+#lock label{display:flex;gap:8px;align-items:center;margin:10px 0 14px;color:var(--mut);font-size:14px}
+#lock .go{width:100%;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:700;font-size:16px}
+#lock .go:disabled{opacity:.5}
+#lock .err{color:#c0392b;font-weight:700;min-height:22px;margin-top:10px}
+#lock .back{display:block;text-align:center;margin-top:12px;font-size:14px}
+
+/* хөтөч */
+#app{display:none;min-height:100%}
+#app.on{display:block}
+.bar{background:#0b2340;color:#fff;display:flex;align-items:center;gap:8px;padding:7px 12px;position:sticky;top:0;z-index:5}
+.bar .brand{flex:1;font-weight:800;font-size:15px;background:none;border:0;color:#fff;text-align:left;padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button.b,.bar a{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.bar button.on{background:var(--acc);color:#16233a;border-color:var(--acc)}
+#main{max-width:980px;margin:0 auto;padding:14px 14px 70px}
+.k{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#b8860b;font-weight:700}
+.hero{background:linear-gradient(135deg,#0b2340,#1d4378);color:#fff;border-radius:16px;padding:20px 18px}
+.hero h1{margin:4px 0 6px;font-size:26px;line-height:1.15}
+.hero p{margin:0;opacity:.9;max-width:620px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.quick a{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-decoration:none;font-weight:700;font-size:14px;color:var(--navy)}
+h2.sec{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);margin:20px 0 8px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.course>button{width:100%;text-align:left;border:0;background:none;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.course>button .ic{flex:0 0 52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#0b2340,#1d4378);color:#f2a541;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,Consolas,monospace}
+.course>button b{display:block;font-size:19px;color:var(--navy);line-height:1.2}
+.course>button small{color:var(--mut)}
+.course>button .ar{margin-left:auto;font-size:22px;color:var(--mut);transition:transform .2s}
+.course.open>button .ar{transform:rotate(90deg)}
+.course .in{display:none;padding:0 12px 14px}
+.course.open .in{display:block}
+.pbar{height:7px;background:var(--soft);border-radius:5px;overflow:hidden;margin-top:6px;max-width:260px}
+.pbar i{display:block;height:100%;background:var(--acc)}
+.ce{border:1px solid var(--line);border-radius:12px;margin-top:8px;overflow:hidden}
+.ce>button{width:100%;text-align:left;border:0;background:var(--soft);padding:10px 12px;display:flex;gap:10px;align-items:baseline}
+.ce>button b{color:var(--navy);white-space:nowrap}
+.ce>button span{flex:1;font-size:14px;color:var(--ink)}
+.ce>button i{font-style:normal;font-size:12.5px;color:var(--ok);font-weight:700;white-space:nowrap}
+.ce .body{display:none;padding:10px}
+.ce.open .body{display:block}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.cell{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 11px;line-height:1.25}
+.cell:hover{border-color:var(--navy2)}
+.cell .no{font-weight:800;color:var(--navy);font-size:17px}
+.cell .t{font-size:13.5px;margin:2px 0 6px;min-height:34px}
+.cell .dots{display:flex;gap:4px}
+.cell .dots i{width:16px;height:6px;border-radius:3px;background:var(--soft)}
+.cell .dots i.s{background:var(--acc)}
+.cell.done{border-color:var(--ok)}
+.cell.done .no::after{content:" ✓";color:var(--ok)}
+.minis{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.minis a{font-size:13px;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 11px;color:var(--navy)}
+.grp{margin-top:8px}
+.grp b{font-size:13px;color:var(--mut);margin-right:6px}
+.back{display:inline-block;margin-bottom:8px;text-decoration:none;font-weight:700;font-size:14px}
+.head{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:10px}
+.head .ttl{flex:1 1 340px}
+.head h1{margin:0;font-size:23px;color:var(--navy);line-height:1.2}
+.head button,.foot2 button{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 12px;font-weight:700;font-size:14px}
+.head button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+.steps button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 6px;text-align:left;line-height:1.2;font-size:13.5px;font-weight:700;color:var(--navy)}
+.steps button i{font-style:normal;display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--soft);align-items:center;justify-content:center;margin-right:5px;font-size:12px}
+.steps button small{display:block;font-weight:400;color:var(--mut);font-size:11.5px;margin-top:2px}
+.steps button.was i{background:#cfe8d9;color:#1f6b41}
+.steps button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.steps button.on i{background:var(--acc);color:#16233a}
+.steps button.on small{color:#cbd8f0}
+.foot2{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.foot2 button.p{background:var(--navy);color:#fff;border-color:var(--navy)}
+.foot2 button:disabled{opacity:.35}
+.notes{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.notes b{color:var(--navy)}
+.notes small{color:var(--mut);display:block;margin:2px 0 8px}
+.notes textarea{width:100%;min-height:80px;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px}
+.notes button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;font-size:13px;margin-top:6px}
+.doc a.big{display:inline-block;background:#16325c;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 16px;font-family:system-ui,sans-serif}
+
+/* номын хуудас */
+.doc{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:20px 26px;font-family:Georgia,"Times New Roman",serif;font-size:var(--fs);line-height:1.5}
+.doc p{margin:0 0 .55em}
+.doc ul,.doc ol{margin:.2em 0 .6em;padding-left:1.5em}
+.doc li{margin:.15em 0}
+.doc h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:1.08em;color:#16325c;margin:1.3em 0 .4em;padding-top:.5em;border-top:1px solid #d5dcea;scroll-margin-top:10px}
+.doc .meta{font-style:italic;color:#444}
+.doc .lbl{font-weight:bold;color:#16325c;margin:.6em 0 .2em;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.doc .defs,.doc .rules,.doc .mathb,.doc .nbk{position:relative;border:1.5px solid #16325c;border-radius:6px;padding:14px 14px 6px;margin:1.3em 0 .9em}
+.doc .rules{border-color:#2e8b57}.doc .mathb{border-color:#b8860b}.doc .nbk{border-style:dashed;background:#fbfaf5}
+.doc .defs .lbl,.doc .rules .lbl,.doc .mathb .lbl,.doc .nbk .lbl{position:absolute;top:-.8em;left:10px;margin:0;padding:0 7px;background:#fff;font-size:.74em;letter-spacing:1px;text-transform:uppercase}
+.doc .rules .lbl{color:#1f6b41}.doc .mathb .lbl{color:#8a6508}
+.doc .note{border-top:1.5px solid #c98a1b;border-bottom:1.5px solid #c98a1b;padding:6px 4px;margin:.8em 0}
+.doc code{font-family:ui-monospace,Consolas,"DejaVu Sans Mono",monospace;font-size:.86em;background:#f1f3f7;border-radius:4px;padding:0 3px}
+.doc pre{position:relative;font-family:ui-monospace,Consolas,"DejaVu Sans Mono",monospace;font-size:.84em;line-height:1.4;background:#f5f5f3;border-left:4px solid #8a8a8a;padding:9px 12px;margin:.5em 0 .7em;white-space:pre-wrap;overflow-x:auto}
+.doc pre code{background:none;padding:0;font-size:1em}
+.doc pre .cp{position:absolute;right:6px;top:6px;border:1px solid #c8cdd8;background:#fff;border-radius:6px;font:600 11px system-ui,sans-serif;padding:3px 7px;color:#16325c}
+.doc .tw{overflow-x:auto}
+.doc table.t{border-collapse:collapse;margin:.5em auto .8em;font-size:.9em;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.doc table.t th,.doc table.t td{border:1px solid #5d6f8a;padding:4px 8px;vertical-align:top;text-align:left}
+.doc table.t th{background:#dfe7f3;color:#16325c}
+.doc table.plan,.doc table.hrs{width:100%}.doc table.hrs td,.doc table.hrs th{text-align:center}.doc table.mid td{vertical-align:middle}
+.doc table.pair{width:100%;border-collapse:collapse;margin:.5em 0 .2em}.doc table.pair td{vertical-align:middle;padding:0 8px 0 0}
+.doc img{max-width:100%}
+.doc .cap{text-align:center;font-size:.88em;font-style:italic;margin:.2em 0 .8em}
+.doc .io{font-size:.92em}
+.doc .chk{font-size:.9em;color:#2e6b4a}.doc .st{color:#b8860b}.doc .small{font-weight:normal;font-size:.85em}
+.doc ol.bank li{margin:.3em 0}
+.doc .qrbox{display:flex;gap:16px;align-items:center;margin:.6em 0}.doc .qrbox .qr{flex:0 0 110px;width:110px;height:110px}
+
+/* самбарын горим */
+body.board #main{max-width:1280px}
+body.board .notes,body.board .back,body.board .steps small{display:none}
+body.board .doc{--fs:24px!important;padding:28px 40px}
+body.board .head h1{font-size:30px}
+@media (max-width:700px){
+  .steps{grid-template-columns:repeat(5,1fr)}
+  .steps button{font-size:0;padding:7px 2px;text-align:center}
+  .steps button i{margin:0;font-size:13px}
+  .steps button.on{font-size:12px}
+  .steps button small{display:none}
+  .doc{padding:14px;--fs:16px}
+  .bar .hid{display:none}
+  .cells{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+</style>
+</head>
+<body>
+
+<div id="lock"><div class="box">
+  <h1>Хичээл заах цахим хөтөч</h1>
+  <p>«Программчлалын үндэс: Flowgorithm ба Си хэл». Энэ хэсэг нууц үгтэй. Нууц үгийг багшаас авна.</p>
+  <form id="fLock"><input type="password" id="pw" autocomplete="current-password" placeholder="Нууц үг" aria-label="Нууц үг">
+  <label><input type="checkbox" id="rem" checked> Энэ төхөөрөмжид сана</label>
+  <button class="go" id="bGo">Нээх</button></form>
+  <div class="err" id="err" role="alert"></div>
+  <a class="back" href="../">← Нүүр хуудас</a>
+</div></div>
+
+<div id="app">
+  <div class="bar"><button class="brand" id="bHome">Хичээл заах цахим хөтөч</button>
+    <button class="b" id="bTimer" title="Алхмын цаг хэмжигч">⏱ 10:00</button>
+    <button class="b" id="bBoard" title="Үсгийг томруулж, самбарт харуулна">Самбар</button>
+    <button class="b hid" id="bMinus" aria-label="Үсэг жижигрүүлэх">A−</button><button class="b hid" id="bPlus" aria-label="Үсэг томруулах">A+</button>
+    <a href="../" class="hid">Сайт</a><button class="b hid" id="bOut">Гарах</button></div>
+  <main id="main"></main>
+</div>
+
+<script>
+var $ = function(id){ return document.getElementById(id); };
+var DATA = null, done = {}, notes = {}, fs = 17;
+function ls(k, v){ try { if (v===undefined) return JSON.parse(localStorage.getItem(k)||"null"); localStorage.setItem(k, JSON.stringify(v)); } catch(e){ return null; } }
+function b64d(s){ var b = atob(s), a = new Uint8Array(b.length); for (var i=0;i<b.length;i++) a[i]=b.charCodeAt(i); return a; }
+function b64e(a){ var s=""; a = new Uint8Array(a); for (var i=0;i<a.length;i++) s+=String.fromCharCode(a[i]); return btoa(s); }
+var ENC = null;
+async function getEnc(){ if (!ENC){ var r = await fetch("data.json", {cache:"no-cache"}); if (!r.ok) throw new Error("nodata"); ENC = await r.json(); } return ENC; }
+async function keyFromPw(pw){
+  var e = await getEnc(), base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw.normalize("NFC").trim()), "PBKDF2", false, ["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", hash:"SHA-256", salt:b64d(e.salt), iterations:e.iter}, base, 256));
+}
+async function openWith(raw){
+  var e = await getEnc(), k = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+  var pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64d(e.iv)}, k, b64d(e.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function storeKey(raw, remember){
+  try { sessionStorage.setItem("hutuch-key", b64e(raw)); if (remember) localStorage.setItem("hutuch-key", b64e(raw)); } catch(e){}
+}
+function savedKey(){ try { return sessionStorage.getItem("hutuch-key") || localStorage.getItem("hutuch-key"); } catch(e){ return null; } }
+$("fLock").onsubmit = async function(ev){
+  ev.preventDefault();
+  var pw = $("pw").value; if (!pw) return;
+  $("bGo").disabled = true; $("err").textContent = ""; $("bGo").textContent = "Шалгаж байна...";
+  try {
+    if (!window.crypto || !crypto.subtle) throw new Error("nocrypto");
+    var raw = await keyFromPw(pw); DATA = await openWith(raw); storeKey(raw, $("rem").checked); start();
+  } catch(e){
+    $("err").textContent = e.message==="nocrypto"? "Энэ хөтөч шифр тайлах боломжгүй байна. Chrome, Edge, Safari-ийн шинэ хувилбараар нээнэ үү." : (e.message==="nodata"? "Хөтөч хараахан нээгдээгүй байна. Удахгүй нээгдэнэ." : e.name==="OperationError"? "Нууц үг буруу байна." : "Өгөгдөл ачаалж чадсангүй. Интернэтээ шалгаад дахин оролдоно уу.");
+  }
+  $("bGo").disabled = false; $("bGo").textContent = "Нээх";
+};
+(async function(){
+  var k = savedKey(); if (!k) return;
+  try { DATA = await openWith(b64d(k)); start(); } catch(e){ try { sessionStorage.removeItem("hutuch-key"); localStorage.removeItem("hutuch-key"); } catch(_){} }
+})();
+
+var C = null, LES = {}, PG = {}, ORDER = [], seen = {}, cur = null, tsec = 0, trun = null;
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function start(){
+  $("lock").style.display = "none"; $("app").className = "on";
+  done = ls("hutuch-done") || {}; notes = ls("hutuch-notes") || {}; seen = ls("hutuch-step") || {}; fs = ls("hutuch-fs") || 17;
+  C = DATA.courses[0];
+  C.groups[0].pages.forEach(function(p){ PG[p.id] = {p:p, lab:"Эхлэл"}; ORDER.push(p.id); });
+  C.ces.forEach(function(ce){
+    PG[ce.pages[0].id] = {p:ce.pages[0], lab:"ЧЭ"+ce.k, ce:ce}; ORDER.push(ce.pages[0].id);
+    ce.lessons.forEach(function(l){ LES[l.id] = {l:l, ce:ce}; ORDER.push(l.id); });
+    ce.pages.slice(1).forEach(function(p){ PG[p.id] = {p:p, lab:"ЧЭ"+ce.k, ce:ce}; ORDER.push(p.id); });
+  });
+  C.groups.slice(1).forEach(function(g){ g.pages.forEach(function(p){ PG[p.id] = {p:p, lab:g.t}; ORDER.push(p.id); }); });
+  route();
+}
+function lessonSeen(id){ return Object.keys(seen[id]||{}).length; }
+function vHome(){
+  cur = null; document.title = "Хичээл заах цахим хөтөч"; stopTimer(); $("bTimer").style.display = "none";
+  var nd = 0, nl = 0, open = ls("hutuch-open") || {};
+  C.ces.forEach(function(ce){ ce.lessons.forEach(function(l){ nl++; if (done[l.id]) nd++; }); });
+  var last = ls("hutuch-last"), lastT = last && (LES[last]? LES[last].l.no+" "+LES[last].l.t : (PG[last]? PG[last].p.s : ""));
+  var h = '<div class="hero"><div class="k" style="color:#f2a541">Хичээл заах цахим хөтөч</div><h1>Хичээлээ эндээс заана</h1><p>Чадамжийн нэгжээ нээгээд чадамжийн элемент, хичээлээ сонгоно. Онолын хичээл бүр таван алхамтай: сэргээх → шинэ ойлголт, жишээ → математик → дасгал → дүгнэлт, гэрийн даалгавар.</p></div>';
+  h += '<div class="quick">'+(lastT? '<a href="#'+last+'">▶ Үргэлжлүүлэх: '+esc(lastT)+'</a>':'')+'<a href="https://pagamdulam.github.io/mergen-algoritm/" target="_blank" rel="noopener">★ Мэргэн алгоритм</a><a href="../files/bie-daalt-200-bodlogo.pdf" target="_blank" rel="noopener">Бие даалтын хураамж</a><a href="../files/dadlaga-ajlyn-tailan-zagvar.docx">Тайлангийн загвар</a><a href="#hr-club">HackerRank сорил</a></div>';
+  h += '<h2 class="sec">Чадамжийн нэгж</h2><div class="course'+(open.course===0?"":" open")+'" id="course"><button data-tg="course"><span class="ic">C</span><span><b>'+esc(C.t)+'</b><small>'+esc(C.code)+' · '+esc(C.sub)+'</small><div class="pbar"><i style="width:'+Math.round(100*nd/nl)+'%"></i></div><small>Заасан: '+nd+' / '+nl+' онолын хичээл</small></span><span class="ar">›</span></button><div class="in">';
+  h += '<div class="grp"><b>'+C.groups[0].t+'</b><span class="minis" style="display:inline-flex">'+C.groups[0].pages.map(function(p){ return '<a href="#'+p.id+'">'+esc(p.s)+'</a>'; }).join("")+'</span></div>';
+  C.ces.forEach(function(ce){
+    var d = ce.lessons.filter(function(l){ return done[l.id]; }).length, op = open["ce"+ce.k]!==undefined? open["ce"+ce.k] : (LES[last] && LES[last].ce===ce) || (!last && ce.k===1);
+    h += '<div class="ce'+(op?" open":"")+'" id="ce'+ce.k+'"><button data-tg="ce'+ce.k+'"><b>ЧЭ'+ce.k+'</b><span>'+esc(ce.n)+'</span><i>'+d+'/'+ce.lessons.length+' · '+ce.hrs+'</i></button><div class="body"><div class="cells">';
+    ce.lessons.forEach(function(l){
+      var sn = seen[l.id]||{};
+      h += '<a class="cell'+(done[l.id]?" done":"")+'" href="#'+l.id+'"><div class="no">'+l.no+'</div><div class="t">'+esc(l.t)+'</div><div class="dots">'+[0,1,2,3,4].map(function(i){ return '<i class="'+(sn[i]?"s":"")+'"></i>'; }).join("")+'</div></a>';
+    });
+    h += '</div><div class="minis">'+ce.pages.map(function(p){ return '<a href="#'+p.id+'">'+esc(p.s)+'</a>'; }).join("")+'</div></div></div>';
+  });
+  C.groups.slice(1).forEach(function(g){ h += '<div class="grp"><b>'+g.t+'</b><span class="minis" style="display:inline-flex">'+g.pages.map(function(p){ return '<a href="#'+p.id+'">'+esc(p.s.replace(/^Хавсралт /,""))+'</a>'; }).join("")+'</span></div>'; });
+  h += '</div></div><p style="color:var(--mut);font-size:13px;margin-top:14px">«Заасан» тэмдэг, алхмын явц, тэмдэглэл зөвхөн энэ төхөөрөмж дээр хадгалагдана.</p>';
+  $("main").innerHTML = h; window.scrollTo(0,0);
+}
+function decorate(){
+  var doc = $("doc"); if (!doc) return; doc.style.setProperty("--fs", fs+"px");
+  doc.querySelectorAll("table.t").forEach(function(t){ var w = document.createElement("div"); w.className = "tw"; t.parentNode.insertBefore(w, t); w.appendChild(t); });
+  doc.querySelectorAll("pre").forEach(function(p){ if (p.textContent.length<50) return; var b = document.createElement("button"); b.className = "cp"; b.textContent = "Хуулах"; p.appendChild(b); });
+}
+function notesBox(id){ return '<div class="notes"><b>Хичээлийн дараах тэмдэглэл</b><small>Юу сайн болсон, юуг өөрчлөх вэ. Зөвхөн энэ төхөөрөмж дээр хадгалагдана.</small><textarea id="note" placeholder="2–3 мөр тэмдэглэл...">'+esc(notes[id]||"")+'</textarea><button id="bCopy">Бүх тэмдэглэлийг хуулах</button> <span id="cpMsg" style="color:var(--ok);font-size:13px"></span></div>'; }
+function vLesson(id, st){
+  var L = LES[id].l, ce = LES[id].ce, S = DATA.steps; st = Math.max(0, Math.min(4, st||0));
+  cur = {id:id, st:st}; ls("hutuch-last", id);
+  seen[id] = seen[id]||{}; seen[id][st] = 1; ls("hutuch-step", seen);
+  var i = ORDER.indexOf(id), nx = ORDER[i+1];
+  var h = '<a class="back" href="#home">‹ Чадамжийн нэгж</a><div class="head"><div class="ttl"><div class="k">ЧЭ'+ce.k+' · '+esc(ce.n)+'</div><h1>'+L.no+'. '+esc(L.t)+'</h1></div><button id="bDone" class="'+(done[id]?"done":"")+'">'+(done[id]?"✓ Заасан":"Заасан гэж тэмдэглэх")+'</button></div>';
+  h += '<div class="steps">'+S.map(function(s, k){ return '<button data-st="'+k+'" class="'+(k===st?"on":(seen[id][k]?"was":""))+'"><i>'+(k+1)+'</i>'+s[0]+'<small>'+s[1]+'</small></button>'; }).join("")+'</div>';
+  h += '<article class="doc" id="doc">'+L.steps[st]+'</article>';
+  h += '<div class="foot2"><button id="bPrevS" '+(st===0?"disabled":"")+'>‹ Өмнөх алхам</button>'+(st<4? '<button class="p" id="bNextS">Дараах алхам: '+S[st+1][0]+' ›</button>' : (nx? '<button class="p" data-go="'+nx+'">Дараах: '+esc(LES[nx]? LES[nx].l.no+" "+LES[nx].l.t : PG[nx].p.s)+' ›</button>':''))+'</div>';
+  h += notesBox(id);
+  $("main").innerHTML = h; decorate(); window.scrollTo(0,0);
+  document.title = L.no+" "+L.t+" · Хичээл заах цахим хөтөч";
+  $("bTimer").style.display = ""; setTimer(S[st][2]*60);
+}
+function vPage(id){
+  var P = PG[id]; cur = {id:id}; ls("hutuch-last", id); stopTimer(); $("bTimer").style.display = "none";
+  var i = ORDER.indexOf(id), pv = ORDER[i-1], nx = ORDER[i+1], nm = function(x){ return LES[x]? LES[x].l.no+" "+LES[x].l.t : PG[x].p.s; };
+  var h = '<a class="back" href="#home">‹ Чадамжийн нэгж</a><div class="head"><div class="ttl"><div class="k">'+esc(P.lab)+(P.ce? " · "+esc(P.ce.n):"")+'</div><h1>'+esc(P.p.t)+'</h1></div></div>';
+  h += '<article class="doc" id="doc">'+P.p.h+'</article>';
+  h += '<div class="foot2">'+(pv? '<button data-go="'+pv+'">‹ '+esc(nm(pv))+'</button>':'<span></span>')+(nx? '<button data-go="'+nx+'">'+esc(nm(nx))+' ›</button>':'')+'</div>';
+  $("main").innerHTML = h; decorate(); window.scrollTo(0,0); document.title = P.p.s+" · Хичээл заах цахим хөтөч";
+}
+function route(){
+  if (!DATA) return; saveNote();
+  var h = location.hash.slice(1), m = h.match(/^(h-\d-\d)(?:-s(\d))?$/);
+  if (m && LES[m[1]]) vLesson(m[1], m[2]? +m[2]-1 : 0); else if (PG[h]) vPage(h); else vHome();
+}
+window.addEventListener("hashchange", route);
+function saveNote(){ var t = $("note"); if (!t || !cur) return; var v = t.value.trim(); if (v) notes[cur.id] = v; else delete notes[cur.id]; ls("hutuch-notes", notes); }
+function setTimer(sec){ stopTimer(); tsec = sec; drawTimer(); }
+function drawTimer(){ $("bTimer").textContent = "⏱ "+Math.floor(tsec/60)+":"+String(tsec%60).padStart(2,"0"); $("bTimer").classList.toggle("on", !!trun); }
+function stopTimer(){ if (trun){ clearInterval(trun); trun = null; } drawTimer(); }
+$("bTimer").onclick = function(){
+  if (trun){ stopTimer(); return; }
+  if (tsec<=0 && cur && cur.st!==undefined) tsec = DATA.steps[cur.st][2]*60;
+  trun = setInterval(function(){ tsec--; if (tsec<=0){ tsec = 0; stopTimer(); $("bTimer").textContent = "⏱ Цаг дууслаа"; } else drawTimer(); }, 1000); drawTimer();
+};
+$("main").addEventListener("click", function(e){
+  var t = e.target, b;
+  if ((b = t.closest("[data-tg]"))){ var el = $(b.dataset.tg), o = ls("hutuch-open") || {}; el.classList.toggle("open"); o[b.dataset.tg] = el.classList.contains("open")? 1 : 0; ls("hutuch-open", o); return; }
+  if ((b = t.closest("[data-st]"))){ location.hash = cur.id+"-s"+(+b.dataset.st+1); return; }
+  if ((b = t.closest("[data-go]"))){ location.hash = b.dataset.go; return; }
+  if (t.id==="bNextS"){ location.hash = cur.id+"-s"+(cur.st+2); return; }
+  if (t.id==="bPrevS"){ location.hash = cur.id+"-s"+cur.st; return; }
+  if (t.id==="bDone"){ if (done[cur.id]) delete done[cur.id]; else done[cur.id] = 1; ls("hutuch-done", done); t.className = done[cur.id]? "done":""; t.textContent = done[cur.id]? "✓ Заасан":"Заасан гэж тэмдэглэх"; return; }
+  if (t.id==="bCopy"){
+    saveNote(); var out = [];
+    ORDER.forEach(function(id){ if (notes[id]) out.push((LES[id]? LES[id].l.no+" "+LES[id].l.t : PG[id].p.s)+"\n"+notes[id]); });
+    if (!out.length){ $("cpMsg").textContent = "Тэмдэглэл алга."; return; }
+    navigator.clipboard.writeText(out.join("\n\n")).then(function(){ $("cpMsg").textContent = out.length+" тэмдэглэл хуулагдлаа."; }).catch(function(){ $("cpMsg").textContent = "Хуулж чадсангүй."; });
+    return;
+  }
+  if ((b = t.closest(".cp"))){
+    var c = b.parentNode.cloneNode(true); c.querySelector(".cp").remove();
+    navigator.clipboard.writeText(c.textContent).then(function(){ b.textContent = "Хуулсан"; setTimeout(function(){ b.textContent = "Хуулах"; }, 1200); }).catch(function(){ b.textContent = "Болсонгүй"; });
+  }
+});
+$("main").addEventListener("focusout", function(e){ if (e.target.id==="note") saveNote(); });
+$("bHome").onclick = function(){ location.hash = "home"; };
+$("bBoard").onclick = function(){ document.body.classList.toggle("board"); $("bBoard").classList.toggle("on"); };
+function setFs(d){ fs = Math.max(13, Math.min(34, fs+d)); ls("hutuch-fs", fs); var x = $("doc"); if (x) x.style.setProperty("--fs", fs+"px"); }
+$("bMinus").onclick = function(){ setFs(-1); }; $("bPlus").onclick = function(){ setFs(1); };
+$("bOut").onclick = function(){ try { sessionStorage.removeItem("hutuch-key"); localStorage.removeItem("hutuch-key"); } catch(e){} location.hash = ""; location.reload(); };
+document.addEventListener("keydown", function(e){
+  if (!DATA || !cur || cur.st===undefined || /TEXTAREA|INPUT/.test(e.target.tagName)) return;
+  if (e.key==="ArrowRight" && cur.st<4) location.hash = cur.id+"-s"+(cur.st+2);
+  if (e.key==="ArrowLeft" && cur.st>0) location.hash = cur.id+"-s"+cur.st;
+});
+</script>
+</body>
+</html>
