@@ -74,6 +74,19 @@ h2.sec{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mu
 .minis a{font-size:13px;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 11px;color:var(--navy)}
 .grp{margin-top:8px}
 .cell.intro{border-style:dashed}
+.kbtn{display:inline-block;margin:0 0 8px;padding:8px 13px;border-radius:9px;border:1px solid #d9a441;background:#fff8e6;color:#7a4b00;font-weight:700;font-size:14px;text-decoration:none}
+.kbar .meta{flex:1 1 260px;font-size:13.5px;color:var(--mut)}
+.kbar button{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:7px 11px;font-weight:700;font-size:14px;color:var(--navy)}
+.kons .kh{border-bottom:2px solid var(--navy);padding-bottom:6px}
+.kons h3{margin-top:.9em}
+.kons .lbl,.cping .cp{display:none}
+body.board .kbar{display:none}
+@media print{
+  .bar,.back,.kbar,.notes,.irts,.foot2,.cp,#lock{display:none !important}
+  body{background:#fff !important}#main{max-width:none !important;padding:0 !important;margin:0 !important}
+  .doc{border:0 !important;box-shadow:none !important;padding:0 !important;font-size:11.5pt !important}
+  .head h1{font-size:15pt}.doc pre,.doc table,.doc figure{break-inside:avoid}.doc h3{break-after:avoid}
+}
 .ttabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
 .ttabs a{padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:700;color:var(--navy);font-size:14px}
 .ttabs a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -284,12 +297,21 @@ function vLesson(id, st){
   var i = ORDER.indexOf(id), nx = ORDER[i+1];
   var h = '<a class="back" href="#home">‹ Чадамжийн нэгж</a><div class="head"><div class="ttl"><div class="k">ЧЭ'+ce.k+' · '+esc(ce.n)+'</div><h1>'+L.no+'. '+esc(L.t)+'</h1></div><button id="bDone" class="'+(done[id]?"done":"")+'">'+(done[id]?"✓ Заасан":"Заасан гэж тэмдэглэх")+'</button></div>';
   h += '<div class="steps">'+S.map(function(s, k){ return '<button data-st="'+k+'" class="'+(k===st?"on":(seen[id][k]?"was":""))+'"><i>'+(k+1)+'</i>'+s[0]+'<small>'+s[1]+'</small></button>'; }).join("")+'</div>';
+  if (L.k) h = h.replace(/<div class="steps">/, '<a class="kbtn" href="#'+id+'-k">✎ Дэвтэрт хуулах конспект</a><div class="steps">');
   h += '<article class="doc" id="doc">'+L.steps[st]+'</article>';
   h += '<div class="foot2"><button id="bPrevS" '+(st===0?"disabled":"")+'>‹ Өмнөх алхам</button>'+(st<4? '<button class="p" id="bNextS">Дараах алхам: '+S[st+1][0]+' ›</button>' : (nx? '<button class="p" data-go="'+nx+'">Дараах: '+esc(LES[nx]? LES[nx].l.no+" "+LES[nx].l.t : PG[nx].p.s)+' ›</button>':''))+'</div>';
   h += irtsPanel(id) + notesBox(id) + '<p id="shStat" class="shstat"></p>';
   $("main").innerHTML = h; decorate(); window.scrollTo(0,0);
   document.title = L.no+" "+L.t+" · Хичээл заах цахим хөтөч";
   $("bTimer").style.display = ""; setTimer(S[st][2]*60);
+}
+function vKons(id){
+  var L = LES[id].l, ce = LES[id].ce; cur = {id:id, k:1}; ls("hutuch-last", id); stopTimer(); $("bTimer").style.display = "none";
+  var tmp = document.createElement("div"); tmp.innerHTML = L.k; var w = tmp.textContent.trim().split(/\s+/).length, mn = Math.max(8, Math.round(w/14/5)*5);
+  var h = '<a class="back" href="#'+id+'">‹ '+L.no+'. '+esc(L.t)+'</a><div class="head"><div class="ttl"><div class="k">Дэвтэрт хуулах конспект · ЧЭ'+ce.k+'</div><h1>'+L.no+'. '+esc(L.t)+'</h1></div></div>';
+  h += '<div class="trow kbar"><span class="meta">Суралцагч дэвтэртээ гараар хуулна, ойролцоогоор '+mn+' минут. Кодыг бүтнээр, зургийг гараар зурна.</span><button id="kPrint">Хэвлэх / PDF</button><button id="kCopy">Бичвэрээр хуулах</button><button id="kBoard">Самбарт томоор</button></div>';
+  h += '<article class="doc kons" id="doc"><p class="kh"><b>Сэдэв:</b> '+L.no+'. '+esc(L.t)+' &nbsp; <b>Огноо:</b> ..........</p>'+L.k+'</article>';
+  $("main").innerHTML = h; decorate(); window.scrollTo(0,0); document.title = "Конспект "+L.no+" "+L.t;
 }
 function vPage(id){
   var P = PG[id]; cur = {id:id}; ls("hutuch-last", id); stopTimer(); $("bTimer").style.display = "none";
@@ -301,7 +323,8 @@ function vPage(id){
 }
 function route(){
   if (!DATA) return; saveNote();
-  var h = location.hash.slice(1), m = h.match(/^(h-\d-\d)(?:-s(\d))?$/);
+  var h = location.hash.slice(1), m = h.match(/^(h-\d-\d)(?:-s(\d))?$/), km = h.match(/^(h-\d-\d)-k$/);
+  if (km && LES[km[1]] && LES[km[1]].l.k){ vKons(km[1]); return; }
   var tm = h.match(/^(bagsh(?:-unelgee|-irts|-sheet)?)(?:-(\d))?$/);
   if (m && LES[m[1]]) vLesson(m[1], m[2]? +m[2]-1 : 0); else if (tm) vTeach(tm[1], tm[2]); else if (PG[h]) vPage(h); else vHome();
 }
@@ -480,6 +503,9 @@ $("main").addEventListener("click", function(e){
   if ((b = t.closest("[data-tg]"))){ var el = $(b.dataset.tg), o = ls("hutuch-open") || {}; el.classList.toggle("open"); o[b.dataset.tg] = el.classList.contains("open")? 1 : 0; ls("hutuch-open", o); return; }
   if ((b = t.closest("[data-st]"))){ location.hash = cur.id+"-s"+(+b.dataset.st+1); return; }
   if ((b = t.closest("[data-go]"))){ location.hash = b.dataset.go; return; }
+  if (t.id==="kPrint"){ window.print(); return; }
+  if (t.id==="kBoard"){ $("bBoard").click(); return; }
+  if (t.id==="kCopy"){ var d = $("doc"); d.classList.add("cping"); var tx = d.innerText.replace(/\n{3,}/g, "\n\n").trim(); navigator.clipboard.writeText(tx).then(function(){ t.textContent = "✓ Хуулагдлаа"; }).finally(function(){ d.classList.remove("cping"); }).catch(function(){ t.textContent = "Хуулж чадсангүй"; }); return; }
   if (t.id==="bNextS"){ location.hash = cur.id+"-s"+(cur.st+2); return; }
   if (t.id==="bPrevS"){ location.hash = cur.id+"-s"+cur.st; return; }
   if (t.id==="bDone"){ if (done[cur.id]) delete done[cur.id]; else done[cur.id] = today(); ls("hutuch-done", done); saveNote(); sendProgress(cur.id); t.className = done[cur.id]? "done":""; t.textContent = done[cur.id]? "✓ Заасан":"Заасан гэж тэмдэглэх"; return; }
