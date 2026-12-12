@@ -73,6 +73,8 @@ h2.sec{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mu
 .minis{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .minis a{font-size:13px;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 11px;color:var(--navy)}
 .grp{margin-top:8px}
+tr.hd td{background:#eef3fa}
+td .meta{font-size:.88em;color:var(--mut)}
 .grp b{font-size:13px;color:var(--mut);margin-right:6px}
 .back{display:inline-block;margin-bottom:8px;text-decoration:none;font-weight:700;font-size:14px}
 .head{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:10px}
@@ -217,6 +219,8 @@ function start(){
     ce.pages.slice(1).forEach(function(p){ PG[p.id] = {p:p, lab:"ЧЭ"+ce.k, ce:ce}; ORDER.push(p.id); });
   });
   C.groups.slice(1).forEach(function(g){ g.pages.forEach(function(p){ PG[p.id] = {p:p, lab:g.t}; ORDER.push(p.id); }); });
+  if (C.plan){ PG[C.plan.id] = {p:C.plan, lab:"Төлөвлөгөө"}; ORDER.unshift(C.plan.id); }
+  if (DATA.club) DATA.club.pages.forEach(function(p){ PG[p.id] = {p:p, lab:"IT клуб"}; ORDER.push(p.id); });
   route();
 }
 function lessonSeen(id){ return Object.keys(seen[id]||{}).length; }
@@ -226,8 +230,9 @@ function vHome(){
   C.ces.forEach(function(ce){ ce.lessons.forEach(function(l){ nl++; if (done[l.id]) nd++; }); });
   var last = ls("hutuch-last"), lastT = last && (LES[last]? LES[last].l.no+" "+LES[last].l.t : (PG[last]? PG[last].p.s : ""));
   var h = '<div class="hero"><div class="k" style="color:#f2a541">Хичээл заах цахим хөтөч</div><h1>Хичээлээ эндээс заана</h1><p>Чадамжийн нэгжээ нээгээд чадамжийн элемент, хичээлээ сонгоно. Онолын хичээл бүр таван алхамтай: сэргээх → шинэ ойлголт, жишээ → математик → дасгал → дүгнэлт, гэрийн даалгавар.</p></div>';
-  h += '<div class="quick">'+(lastT? '<a href="#'+last+'">▶ Үргэлжлүүлэх: '+esc(lastT)+'</a>':'')+'<a href="https://pagamdulam.github.io/mergen-algoritm/" target="_blank" rel="noopener">★ Мэргэн алгоритм</a><a href="../files/bie-daalt-200-bodlogo.pdf" target="_blank" rel="noopener">Бие даалтын хураамж</a><a href="../files/dadlaga-ajlyn-tailan-zagvar.docx">Тайлангийн загвар</a><a href="#hr-club">HackerRank сорил</a></div>';
+  h += '<div class="quick">'+(lastT? '<a href="#'+last+'">▶ Үргэлжлүүлэх: '+esc(lastT)+'</a>':'')+'<a href="https://pagamdulam.github.io/mergen-algoritm/" target="_blank" rel="noopener">★ Мэргэн алгоритм</a><a href="../files/bie-daalt-200-bodlogo.pdf" target="_blank" rel="noopener">Бие даалтын хураамж</a><a href="../files/dadlaga-ajlyn-tailan-zagvar.docx">Тайлангийн загвар</a><a href="#tuluvluguu">Хичээлийн төлөвлөгөө</a><a href="#club-toim">IT клуб</a><a href="#hr-club">HackerRank сорил</a></div>';
   h += '<h2 class="sec">Чадамжийн нэгж</h2><div class="course'+(open.course===0?"":" open")+'" id="course"><button data-tg="course"><span class="ic">C</span><span><b>'+esc(C.t)+'</b><small>'+esc(C.code)+' · '+esc(C.sub)+'</small><div class="pbar"><i style="width:'+Math.round(100*nd/nl)+'%"></i></div><small>Заасан: '+nd+' / '+nl+' онолын хичээл</small></span><span class="ar">›</span></button><div class="in">';
+  if (C.plan) h += '<div class="grp"><b>Төлөвлөгөө</b><span class="minis" style="display:inline-flex"><a href="#'+C.plan.id+'" style="font-weight:700">'+esc(C.plan.s)+' (216 цаг)</a></span></div>';
   h += '<div class="grp"><b>'+C.groups[0].t+'</b><span class="minis" style="display:inline-flex">'+C.groups[0].pages.map(function(p){ return '<a href="#'+p.id+'">'+esc(p.s)+'</a>'; }).join("")+'</span></div>';
   C.ces.forEach(function(ce){
     var d = ce.lessons.filter(function(l){ return done[l.id]; }).length, op = open["ce"+ce.k]!==undefined? open["ce"+ce.k] : (LES[last] && LES[last].ce===ce) || (!last && ce.k===1);
@@ -239,7 +244,11 @@ function vHome(){
     h += '</div><div class="minis">'+ce.pages.map(function(p){ return '<a href="#'+p.id+'">'+esc(p.s)+'</a>'; }).join("")+'</div></div></div>';
   });
   C.groups.slice(1).forEach(function(g){ h += '<div class="grp"><b>'+g.t+'</b><span class="minis" style="display:inline-flex">'+g.pages.map(function(p){ return '<a href="#'+p.id+'">'+esc(p.s.replace(/^Хавсралт /,""))+'</a>'; }).join("")+'</span></div>'; });
-  h += '</div></div><p style="color:var(--mut);font-size:13px;margin-top:14px">«Заасан» тэмдэг, алхмын явц, тэмдэглэл зөвхөн энэ төхөөрөмж дээр хадгалагдана.</p>';
+  h += '</div></div>';
+  if (DATA.club){ var K = DATA.club;
+    h += '<h2 class="sec">Клуб, дугуйлан</h2><div class="course'+(open.club===0?"":" open")+'" id="club"><button data-tg="club"><span class="ic" style="color:#7fd1c7">IT</span><span><b>'+esc(K.t)+'</b><small>'+esc(K.sub)+'</small></span><span class="ar">›</span></button><div class="in"><div class="cells">'
+      + K.pages.map(function(p){ return '<a class="cell" href="#'+p.id+'"><div class="t">'+esc(p.s)+'</div></a>'; }).join("") + '</div></div></div>'; }
+  h += '<p style="color:var(--mut);font-size:13px;margin-top:14px">«Заасан» тэмдэг, алхмын явц, тэмдэглэл зөвхөн энэ төхөөрөмж дээр хадгалагдана.</p>';
   $("main").innerHTML = h; window.scrollTo(0,0);
 }
 function decorate(){
