@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Программчлалын хичээл: ном, бодлого, тоглоом</title>
+<meta name="description" content="Flowgorithm, Си, C++ хэлээр программчлал сурах ном, 200 бодлогын хураамж, дадлага ажлын тайлангийн загвар, «Мэргэн алгоритм» тоглоом, олимпиадын бэлтгэлийн номууд. Т.Пагамдулам.">
+<meta name="theme-color" content="#16325c">
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--ink:#16233a;--mut:#5d6b82;--navy:#16325c;--navy2:#24508f;--acc:#f2a541;--line:#d5dcea;--soft:#e6ecf7;--ok:#2e8b57}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1524;--card:#17223a;--ink:#e8eefa;--mut:#9fb0cc;--navy:#a9c8ff;--navy2:#7ea6ea;--line:#2b3a59;--soft:#212f4c}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.5}
+a{color:var(--navy2)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+h2{font-size:22px;color:var(--navy);margin:0 0 4px}
+.k{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--acc);font-weight:700}
+.sub{color:var(--mut);margin:0 0 16px}
+section{padding:34px 0 6px;scroll-margin-top:56px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* толгой */
+.bar{background:#0b2340;color:#fff;position:sticky;top:0;z-index:5}
+.bar .wrap{display:flex;align-items:center;gap:14px;height:50px}
+.bar b{font-size:16px;flex:1;white-space:nowrap}
+.bar nav{display:flex;gap:4px;overflow-x:auto}
+.bar nav a{color:#fff;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:.85}
+.bar nav a:hover{background:rgba(255,255,255,.14);opacity:1}
+.hero{background:linear-gradient(135deg,#0b2340,#1d4378);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding:44px 16px 46px;position:relative}
+.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.12;margin:6px 0 12px;max-width:640px}
+.hero p{max-width:560px;margin:0 0 20px;opacity:.92;font-size:17px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:11px;padding:11px 18px;border:1px solid transparent}
+.btn.a{background:#f2a541;color:#0b2340}
+.btn.b{border-color:rgba(255,255,255,.5);color:#fff}
+.hero .code{position:absolute;right:-10px;top:26px;font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.6;color:#9cc0ff;opacity:.28;white-space:pre;pointer-events:none}
+.hero .sl{margin-top:22px;font-size:13px;letter-spacing:2px;opacity:.75}
+@media (max-width:720px){.hero .code{display:none}.bar b{font-size:15px}}
+
+/* картууд */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:14px}
+.card img{width:92px;height:130px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:0 0 auto;background:var(--soft)}
+.card .ic{width:92px;height:130px;border-radius:6px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,#0b2340,#1d4378);color:#f2a541;font-weight:800}
+.card h3{margin:0 0 4px;font-size:17px;color:var(--navy);line-height:1.25}
+.card p{margin:0 0 8px;font-size:14px;color:var(--mut)}
+.card .meta{font-size:12.5px;color:var(--mut);margin-bottom:8px}
+.card .go{display:inline-block;background:var(--navy);color:var(--card);text-decoration:none;font-weight:700;font-size:14px;border-radius:9px;padding:7px 12px;margin:0 6px 4px 0}
+.card .go.o{background:var(--acc);color:#16233a}
+.card .go.l{background:none;color:var(--navy2);border:1px solid var(--line)}
+.tx{flex:1;min-width:0}
+
+/* алхам */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;counter-reset:s}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);display:block;width:34px;height:34px;line-height:34px;text-align:center;border-radius:50%;background:var(--acc);color:#16233a;font-weight:800;margin-bottom:8px}
+.steps b{display:block;color:var(--navy)}
+.steps span{font-size:14px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);color:var(--navy)}
+tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+.note{background:var(--card);border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;color:var(--mut);font-size:14.5px;margin-top:14px}
+footer{margin-top:40px;padding:22px 0 30px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap"><b>Программчлалын хичээл</b>
+<nav><a href="#undes">Си хэл</a><a href="#togloom">Тоглоом</a><a href="#olimpiad">Олимпиад</a><a href="#zam">Суралцах зам</a><a href="#sait">Сайтууд</a></nav></div></div>
+
+<header class="hero">
+<div class="code">#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int n, s = 0;
+    scanf("%d", &amp;n);
+    while (n &gt; 0) {
+        s = s + n % 10;
+        n = n / 10;
+    }
+    printf("%d\n", s);
+    return 0;
+}</div>
+<div class="wrap">
+  <div class="k">Flowgorithm · Си · C++</div>
+  <h1>Программчлалыг эхнээс нь, алхам алхмаар</h1>
+  <p>200 бодлогын хураамж, дадлага ажлын тайлангийн загвар, «Мэргэн алгоритм» тоглоом, хэрэгтэй сайтууд нэг дор, монгол хэл дээр.</p>
+  <div class="cta"><a class="btn a" href="#undes">Материал үзэх</a><a class="btn b" href="https://pagamdulam.github.io/mergen-algoritm/">▶ Мэргэн алгоритм тоглох</a></div>
+  <div class="sl">СУР. БҮТЭЭ.</div>
+</div>
+</header>
+
+<main class="wrap">
+
+<section id="undes">
+  <div class="k">Анхан шат</div>
+  <h2>Программчлалын үндэс: Flowgorithm ба Си хэл</h2>
+  <p class="sub">«Программчлалын үндсийг ашиглах» хичээлийн хөтөлбөрийн дагуу 7 чадамжийн элемент: алгоритм, нөхцөл, давталт, функц, массив, заагч, бүтэц ба файл, хайлт ба эрэмбэлэлт.</p>
+  <div class="grid">
+    <div class="card"><img src="img/programmchlalyn-undes.jpg" alt="Сурах бичгийн хавтас" loading="lazy"><div class="tx">
+      <h3>Сурах бичиг</h3><p>18 онолын хичээл, 47 дадлагын хичээлийн төлөвлөгөө, 210 дасгал, хичээл бүрт математикийн интеграц.</p>
+      <div class="meta">Хэвлэмэл ном · 80 хуудас · суралцагчид багшаас авна</div></div></div>
+    <div class="card"><img src="img/bie-daalt-200-bodlogo.jpg" alt="Бодлогын хураамжийн хавтас" loading="lazy"><div class="tx">
+      <h3>Бие даан бодох бодлогын хураамж</h3><p>200 бодлого, гурван түвшин, 20 хувилбар. Бодлого бүр шалгасан жишээ оролт, гаралттай.</p>
+      <div class="meta">PDF · 28 хуудас · 1.5 MB</div><a class="go" href="files/bie-daalt-200-bodlogo.pdf">Нээх</a><a class="go l" href="files/bie-daalt-200-bodlogo.pdf" download>Татах</a></div></div>
+    <div class="card"><div class="ic">W</div><div class="tx">
+      <h3>Дадлага ажлын тайлангийн загвар</h3><p>Word загвар: ашиглах заавар, тайлангийн бүтэц, хэлбэржүүлэлтийн шаардлага, автомат агуулга ба дугаарлалт.</p>
+      <div class="meta">DOCX · 11 хуудас</div><a class="go" href="files/dadlaga-ajlyn-tailan-zagvar.docx" download>Татах</a></div></div>
+  </div>
+</section>
+
+<section id="togloom">
+  <div class="k">Тоглож сур</div>
+  <h2>Мэргэн алгоритм</h2>
+  <p class="sub">Тушаал эгнүүлж Мэргэнийг од руу хүргэдэг оньсого тоглоом. Эгнүүлсэн тушаал псевдо код ба Си хэлний код болж харагдана.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">★</div><div class="tx">
+      <h3>Тоглоом</h3><p>16 түвшин: дараалал, for ба while давталт, функц, if нөхцөл, рекурс. Утас, компьютер аль алинд ажиллана.</p>
+      <a class="go o" href="https://pagamdulam.github.io/mergen-algoritm/">▶ Тоглох</a></div></div>
+    <div class="card"><div class="ic" style="font-size:26px;font-family:ui-monospace,Consolas,monospace">.h</div><div class="tx">
+      <h3>zam.h толгой файл</h3><p>Тоглоомын «Си хэлний код» цонхны кодыг Dev-C++ дээр хуулж жинхэнээр нь ажиллуулахад хэрэглэнэ.</p>
+      <a class="go" href="https://pagamdulam.github.io/mergen-algoritm/zam.h" download>Татах</a></div></div>
+  </div>
+</section>
+
+<section id="olimpiad">
+  <div class="k">Ахисан шат</div>
+  <h2>Олимпиадын программчлал (C++)</h2>
+  <p class="sub">Программчлалын олимпиадад бэлдэх суралцагч, оюутан, багш нарт. Бодлого бүрийг төлөвлөгөө, гар бодолт, блок схем эсвэл псевдо код, C++ код гэсэн дөрвөн алхмаар бодно.</p>
+  <div class="grid">
+    <div class="card"><img src="img/olimpiad-1-bot.jpg" alt="I ботийн хавтас" loading="lazy"><div class="tx">
+      <h3>I боть: онол ба арга</h3><p>34 хичээл: C++-ийн үндэс, STL, эрэмбэлэлт, хайлт, тооны онол, рекурс, DP, граф.</p>
+      <div class="meta">Хэвлэмэл ном · 220 хуудас · зохиогчоос авна</div></div></div>
+    <div class="card"><img src="img/olimpiad-2-bot.jpg" alt="II ботийн хавтас" loading="lazy"><div class="tx">
+      <h3>II боть: бодлогын хураамж</h3><p>58 бодлого: нөхцөл, жишээ, гар бодолт, санаа, шалгасан C++ код.</p>
+      <div class="meta">Хэвлэмэл ном · 56 хуудас · зохиогчоос авна</div></div></div>
+  </div>
+</section>
+
+<section id="zam">
+  <div class="k">Арга барил</div>
+  <h2>Бодлого бодох дараалал</h2>
+  <p class="sub">Шууд код бичихгүй. Аль ч номын бодлогыг дараах дарааллаар бодно.</p>
+  <div class="steps">
+    <div><b>Дэвтэрт төлөвлөж бод</b><span>Оролт, боловсруулалт, гаралтаа (IPO) тодорхойлж, жишээ тоон дээр гараар бодно.</span></div>
+    <div><b>Псевдо код, блок схем</b><span>Алгоритмаа өөрийн үгээр алхамчлан бичээд Flowgorithm дээр зурж ажиллуулна.</span></div>
+    <div><b>Код бич</b><span>Блок схемээ Си эсвэл C++ хэл рүү буулгаж, хөрвүүлнэ.</span></div>
+    <div><b>Турш</b><span>Жишээ, захын утга, буруу өгөгдлөөр ажиллуулж гар бодолттойгоо тулгана.</span></div>
+  </div>
+  <h2 style="margin-top:26px">Юунаас эхлэх вэ</h2>
+  <div class="tw"><table>
+    <tr><th>Та хэн бэ</th><th>Эхлэх газар</th><th>Дараа нь</th></tr>
+    <tr><td>Программчлалыг анх үзэж байгаа</td><td>«Мэргэн алгоритм» тоглоомын 1–6-р түвшин</td><td>Сурах бичгийн ЧЭ1, ЧЭ2</td></tr>
+    <tr><td>Си хэл сурч байгаа суралцагч</td><td>Сурах бичиг, хичээл бүрийн дасгал</td><td>Бие даалтын хураамжаас өөрийн хувилбар</td></tr>
+    <tr><td>Олимпиадад бэлдэж байгаа</td><td>Олимпиадын I боть</td><td>II ботийн бодлого, цахим шалгагч сайтууд</td></tr>
+    <tr><td>Багш</td><td>Сурах бичгийн «Багшид» хэсэг, хичээлийн төлөвлөгөө</td><td>Бие даалтын хураамж, тайлангийн загвар</td></tr>
+  </table></div>
+</section>
+
+<section id="sait">
+  <div class="k">Нэмэлт хэрэглэгдэхүүн</div>
+  <h2>Хэрэгтэй цахим сайтууд</h2>
+  <p class="sub">Хичээл, дадлага, бие даалтад ашиглах гадны сайтууд.</p>
+  <div class="tw"><table>
+    <tr><th>Сайт</th><th>Юунд ашиглах</th></tr>
+    <tr><td><a href="http://www.flowgorithm.org/">flowgorithm.org</a></td><td>Flowgorithm программыг татах, гарын авлага</td></tr>
+    <tr><td><a href="https://www.onlinegdb.com/">onlinegdb.com</a></td><td>Си программыг хөтөч дээр бичиж ажиллуулах, алхам алхмаар шалгах</td></tr>
+    <tr><td><a href="https://pythontutor.com/">pythontutor.com</a></td><td>Си кодын хувьсагч, заагч, функцийн дуудалтыг зургаар харах</td></tr>
+    <tr><td><a href="https://cplusplus.com/reference/">cplusplus.com/reference</a></td><td>Стандарт сангийн функцийн лавлах, жишээ код</td></tr>
+    <tr><td><a href="https://en.cppreference.com/">cppreference.com</a></td><td>Си ба C++ хэлний бүрэн лавлах</td></tr>
+    <tr><td><a href="https://www.hackerrank.com/">hackerrank.com</a></td><td>Автомат шалгалттай дасгал, ангийн сорил</td></tr>
+    <tr><td><a href="https://sqrt.mn/">sqrt.mn</a></td><td>Монгол хэл дээрх өрсөлдөөнт программчлалын сургалтын систем</td></tr>
+    <tr><td><a href="https://www.spoj.com/">spoj.com</a></td><td>Олон мянган бодлоготой автомат шалгагч систем</td></tr>
+    <tr><td><a href="https://codeforces.com/">codeforces.com</a></td><td>Тогтмол тэмцээн, бодлогын архив</td></tr>
+  </table></div>
+  <div class="note"><b>Номын тухай.</b> Сурах бичиг ба олимпиадын номын бүтэн эхийг энэ сайтад тавиагүй; суралцагчид багшаасаа авна. Дасгалын бодолт, бие даалтын түлхүүр зэрэг багшийн материалыг зохиогчоос авна.</div>
+</section>
+
+</main>
+<footer><div class="wrap">Т.Пагамдулам · Мэдээллийн технологи, математикийн багш<br>ЕБС-ийн суралцагч, коллеж, их дээд сургуулийн оюутан, багш нарт зориулав · 2026</div></footer>
+</body>
+</html>
